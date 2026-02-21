@@ -1,5 +1,8 @@
 # Spatial Analysis of Climate-Driven Child Malnutrition in Kenya (2022)
 
+** Live Interactive Dashboard:** [Launch the Climate-Driven Malnutrition Predictor](https://discount-assignment-frzrvpbckezkdmet54w4le.streamlit.app/)
+*(Built with Python, Scikit-Learn, and Streamlit based on the spatial data engineered in this repository).*
+
 ## Executive Summary
 This repository contains an end-to-end geospatial data science pipeline that links high-resolution satellite climate data with demographic health surveys to identify stunting hotspots in Kenya. By shifting the analytical focus from national annual averages to localized seasonal deficits , this project mathematically isolates the environmental triggers of chronic malnutrition.
 
@@ -12,6 +15,7 @@ To bridge this gap, this project utilizes **Geospatial Data Engineering** to fus
 
 ## Methodology & Architecture
 The pipeline is entirely built in `R` using `sf` and `terra` for spatial extraction, bypassing standard tabular analysis to explicitly account for geographic dependencies. 
+* **Cloud Deployment (Python Bridge):** The cleaned spatial matrices extracted from this R pipeline were ingested into a Python environment to train a Random Forest Classifier. The resulting AI model is hosted live via Streamlit Community Cloud to simulate real-time stunting risks based on localized climate inputs.
 
 1. **Spatial Harmonization:** Extracted GPS coordinates from the DHS nested clusters and mapped 19,530 individual observations across the Kenyan landscape.
 2. **The Seasonal Pivot:** Rather than relying on annual averages, the pipeline isolates precipitation data for the "Long Rains" (April) peak planting  season
@@ -28,3 +32,4 @@ The logistic regression model ($p < 0.001$) mathematically validates this visual
 * **Geospatial Processing:** `sf`, `terra`, `tidyterra`
 * **Data Wrangling & Modeling:** `tidyverse`, `haven`, `broom`
 * **Visualization:** `ggplot2`, `viridis`
+* **Machine Learning & Deployment:** Python, scikit-learn, Streamlit, joblib
